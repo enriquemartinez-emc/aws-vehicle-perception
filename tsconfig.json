@@ -1,38 +1,77 @@
 {
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
-    // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
-    "baseUrl": "./src", // ← Important: starting point
+    /* Basic Options */
+    "target": "ES2022" /* Modern ECMAScript target - safe for Node.js 20+ (current Lambda runtime) */,
+    "module": "CommonJS" /* Lambda uses CommonJS; avoid "ESNext" unless bundling with esbuild/webpack */,
+    "lib": ["ES2022"] /* Include modern JS features */,
+
+    /* Emit */
+    "outDir": "./dist" /* All compiled JS goes here - standard for Lambda deployment */,
+    "rootDir": "./src" /* Source code location */,
+    "removeComments": true /* Cleaner output */,
+    "sourceMap": true /* Great for debugging in CloudWatch or locally */,
+
+    /* Strict Type-Checking Options - Recommended for production-grade code */
+    "strict": true /* Enables all strict type-checking options */,
+    "noImplicitAny": true /* Catch accidental 'any' */,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+
+    /* Additional Checks */
+    "noUnusedLocals": true /* Catch unused variables */,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true /* Functions must return on all paths */,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Path Aliases - This removes ../../ hell */
+    "baseUrl": "./src" /* Key: makes aliases absolute from src */,
     "paths": {
       "@core/*": ["core/*"],
-      "@infra/*": ["infrastructure/*"],
-      "@handlers/*": ["handlers/*"],
       "@domain/*": ["core/domain/*"],
       "@ports/*": ["core/ports/*"],
       "@use-cases/*": ["core/use-cases/*"],
-      "@adapters/*": ["infrastructure/adapters/*"]
-    },
+      "@infra/*": ["infrastructure/*"],
+      "@adapters/*": ["infrastructure/adapters/*"],
+      "@handlers/*": ["handlers/*"]
+    }
+
+    // File Layout
+    // "rootDir": "./src",
+    // "outDir": "./dist",
+    // "baseUrl": "./src", // ← Important: starting point
+    // "paths": {
+    //   "@core/*": ["core/*"],
+    //   "@infra/*": ["infrastructure/*"],
+    //   "@handlers/*": ["handlers/*"],
+    //   "@domain/*": ["core/domain/*"],
+    //   "@ports/*": ["core/ports/*"],
+    //   "@use-cases/*": ["core/use-cases/*"],
+    //   "@adapters/*": ["infrastructure/adapters/*"]
+    // },
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
+    // "module": "nodenext",
+    // "target": "esnext",
+    // "types": [],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
     // and npm install -D @types/node
 
     // Other Outputs
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    // "sourceMap": true,
+    // "declaration": true,
+    // "declarationMap": true,
 
     // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
+    // "noUncheckedIndexedAccess": true,
+    // "exactOptionalPropertyTypes": true,
 
     // Style Options
     // "noImplicitReturns": true,
@@ -43,12 +82,19 @@
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
-    "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true
-  }
+    // "strict": true,
+    // "jsx": "react-jsx",
+    // "verbatimModuleSyntax": true,
+    // "isolatedModules": true,
+    // "noUncheckedSideEffectImports": true,
+    // "moduleDetection": "force",
+    // "skipLibCheck": true
+  },
+  "include": ["src/**/*" /* Compile everything in src */],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts" /* Optional: exclude tests if you compile separately */,
+    "**/*.spec.ts"
+  ]
 }
