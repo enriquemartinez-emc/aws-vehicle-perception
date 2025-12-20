@@ -1,5 +1,9 @@
 import { APIGatewayProxyHandler } from "aws-lambda";
-import { DynamoDBClient, QueryCommand } from "@aws-sdk/client-dynamodb";
+import {
+  AttributeValue,
+  DynamoDBClient,
+  QueryCommand,
+} from "@aws-sdk/client-dynamodb";
 import { unmarshall } from "@aws-sdk/util-dynamodb";
 
 const client = new DynamoDBClient({});
@@ -67,7 +71,11 @@ export const handler: APIGatewayProxyHandler = async (event) => {
     const command = new QueryCommand(params);
     const response = await client.send(command);
 
-    const items = response.Items?.map(unmarshall) || [];
+    const items = response.Items
+      ? response.Items.map((item) =>
+          unmarshall(item as Record<string, AttributeValue>)
+        )
+      : [];
 
     // Optional post-filter if needed (for complex confidence logic)
     const filtered = items.filter((item: any) => {

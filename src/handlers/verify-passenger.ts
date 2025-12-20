@@ -1,5 +1,6 @@
 import { APIGatewayProxyHandler } from "aws-lambda";
 import {
+  AttributeValue,
   DynamoDBClient,
   PutItemCommand,
   QueryCommand,
@@ -35,7 +36,12 @@ export const handler: APIGatewayProxyHandler = async (event) => {
   });
 
   const response = await client.send(command);
-  const rides = response.Items?.map(unmarshall) || [];
+
+  const rides = response.Items
+    ? response.Items.map((item) =>
+        unmarshall(item as Record<string, AttributeValue>)
+      )
+    : [];
 
   if (rides.length === 0) {
     return { statusCode: 401, body: JSON.stringify({ error: "Invalid PIN" }) };
