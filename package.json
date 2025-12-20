@@ -15,6 +15,7 @@
   "type": "commonjs",
   "dependencies": {
     "@aws-sdk/client-chime-sdk-meetings": "^3.956.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.956.0",
     "@aws-sdk/client-dynamodb": "^3.956.0",
     "@aws-sdk/client-iot-data-plane": "^3.956.0",
     "@aws-sdk/client-rekognition": "^3.956.0",

@@ -6,18 +6,26 @@ const client = new DynamoDBClient({});
 const TABLE_NAME = "RobotaxiRides";
 
 export const handler: APIGatewayProxyHandler = async (event) => {
-  const body = JSON.parse(event.body || "{}");
-  const { passengerId, vehicleId, pickup, dropoff } = body; // passengerId from Cognito JWT
+  // Extract authenticated user from Cognito authorizer
+  const claims = event.requestContext.authorizer?.claims;
+  if (!claims || !claims.sub) {
+    return { statusCode: 401, body: JSON.stringify({ error: "Unauthorized" }) };
+  }
 
-  if (!passengerId || !vehicleId) {
+  const passengerId = claims.sub; // Unique Cognito user ID
+
+  const body = JSON.parse(event.body || "{}");
+  const { vehicleId, pickup, dropoff } = body;
+
+  if (!vehicleId) {
     return {
       statusCode: 400,
-      body: JSON.stringify({ error: "Missing required fields" }),
+      body: JSON.stringify({ error: "vehicleId required" }),
     };
   }
 
   const rideId = crypto.randomUUID();
-  const pin = randomInt(100000, 999999).toString(); // 6-digit PIN
+  const pin = randomInt(100000, 999999).toString().padStart(6, "0");
 
   const item = {
     rideId: { S: rideId },
@@ -37,7 +45,7 @@ export const handler: APIGatewayProxyHandler = async (event) => {
     body: JSON.stringify({
       rideId,
       pin,
-      message: "Booking created - show PIN to vehicle",
+      message: "Ride booked! Use this PIN to board the vehicle.",
     }),
   };
 };
