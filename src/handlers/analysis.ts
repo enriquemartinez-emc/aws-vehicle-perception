@@ -9,7 +9,7 @@ const useCase = new AnalyzeAndStoreUseCase(
   new S3ImageSource(),
   new RekognitionAnalyzer(),
   new DynamoDBRepository(),
-  new IoTStreamingCommander() // Optional – omit if no real-time needed
+  new IoTStreamingCommander() // can be omitted if no real-time needed
 );
 
 export const handler: S3Handler = async (event) => {

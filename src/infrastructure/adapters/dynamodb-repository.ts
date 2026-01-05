@@ -1,6 +1,6 @@
 import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
 import { PerceptionRepository } from "@core/ports/perception-repository";
-import { PerceptionResult } from "@core/domain/types";
+import { PerceptionResult } from "@core/domain/PerceptionResult";
 
 const client = new DynamoDBClient({});
 const TABLE_NAME = process.env.TABLE_NAME || "VehiclePerceptions";

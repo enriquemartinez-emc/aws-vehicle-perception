@@ -2,7 +2,8 @@ import { ImageSource } from "@ports/image-source";
 import { ImageAnalyzer } from "@ports/image-analyzer";
 import { PerceptionRepository } from "@ports/perception-repository";
 import { StreamingCommander } from "@ports/streaming-commander";
-import { Label, PerceptionResult } from "@domain/types";
+import { PerceptionResult } from "@core/domain/PerceptionResult";
+import { Label } from "@core/domain/Label";
 
 export class AnalyzeAndStoreUseCase {
   constructor(

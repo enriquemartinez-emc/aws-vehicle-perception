@@ -1,7 +1,4 @@
-export interface Label {
-  name: string;
-  confidence: number;
-}
+import { Label } from "./Label";
 
 export interface PerceptionResult {
   imageKey: string;

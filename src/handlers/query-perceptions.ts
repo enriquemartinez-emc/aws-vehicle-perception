@@ -62,9 +62,6 @@ export const handler: APIGatewayProxyHandler = async (event) => {
       };
       params.ExpressionAttributeValues[":labelName"] = { S: label };
     }
-
-    // For confidence: more complex - filter items where any label.confidence >= min
-    // Best: use a ProjectionExpression to return only matching, or post-filter small results
   }
 
   try {

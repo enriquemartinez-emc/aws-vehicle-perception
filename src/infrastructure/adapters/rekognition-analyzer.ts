@@ -3,7 +3,7 @@ import {
   DetectLabelsCommand,
 } from "@aws-sdk/client-rekognition";
 import { ImageAnalyzer } from "@ports/image-analyzer";
-import { Label } from "@core/domain/types";
+import { Label } from "@core/domain/Label";
 
 const client = new RekognitionClient({});
 

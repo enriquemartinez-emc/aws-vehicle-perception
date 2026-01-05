@@ -12,7 +12,7 @@ const s3 = new S3Client({});
 const dynamodb = new DynamoDBClient({});
 
 const CUSTOM_MODEL_ARN =
-  "arn:aws:rekognition:us-east-1:123456789012:project/cabin-safety-model/version/1"; // Your trained model
+  "arn:aws:rekognition:us-east-1:123456789012:project/cabin-safety-model/version/1"; // trained model
 const CABIN_RESULTS_TABLE = "CabinSafetyResults";
 
 export const handler: S3Handler = async (event) => {
@@ -34,7 +34,6 @@ export const handler: S3Handler = async (event) => {
   const image = { Bytes: Buffer.from(imageBytes) };
 
   try {
-    // 1. Pre-trained labels: Detect people, seatbelts
     const detectLabels = await rekognition.send(
       new DetectLabelsCommand({
         Image: image,
@@ -43,7 +42,6 @@ export const handler: S3Handler = async (event) => {
       })
     );
 
-    // 2. Custom Labels: Your trained model for "seatbelt_fastened", "open_container", etc.
     const customLabels = await rekognition.send(
       new DetectCustomLabelsCommand({
         Image: image,
@@ -70,7 +68,6 @@ export const handler: S3Handler = async (event) => {
     const isSafe =
       peopleCount > 0 && hasSeatbelt && prohibitedItems.length === 0;
 
-    // Save results
     await dynamodb.send(
       new PutItemCommand({
         TableName: CABIN_RESULTS_TABLE,
